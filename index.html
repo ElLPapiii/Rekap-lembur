@@ -181,13 +181,21 @@
                             </div>
 
                             <div>
-                                <label class="block text-[11px] font-medium text-slate-500 mb-1">Potongan Istirahat (Otomatis per 4 Jam / 3.5 Jam)</label>
+                                <label class="block text-[11px] font-medium text-slate-500 mb-1">Istirahat</label>
                                 <select id="inputIstirahat" onchange="calculateTimeDifference()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-brand-500 font-semibold text-slate-700">
-                                    <option value="0">0 Jam (Tanpa Istirahat)</option>
-                                    <option value="0.5">0.5 Jam (30 Menit)</option>
-                                    <option value="1">1.0 Jam</option>
+                                    <option value="0">0 Jam</option>
+                                    <option value="0.5">0.5 Jam</option>
+                                    <option value="1">1 Jam</option>
                                     <option value="1.5">1.5 Jam</option>
-                                    <option value="2">2.0 Jam</option>
+                                    <option value="2">2 Jam</option>
+                                    <option value="2.5">2.5 Jam</option>
+                                    <option value="3">3 Jam</option>
+                                    <option value="3.5">3.5 Jam</option>
+                                    <option value="4">4 Jam</option>
+                                    <option value="4.5">4.5 Jam</option>
+                                    <option value="5">5 Jam</option>
+                                    <option value="5.5">5.5 Jam</option>
+                                    <option value="6">6 Jam</option>
                                 </select>
                             </div>
                         </div>
@@ -195,10 +203,15 @@
                         <!-- Input Jam Lembur Real -->
                         <div class="bg-brand-50/50 p-3.5 rounded-xl border border-brand-100 space-y-2">
                             <label class="block text-xs font-semibold text-brand-700">
-                                Total Lembur Bersih (Jam)
+                                Total Lembur
                             </label>
                             <input type="number" step="0.5" min="0" id="inputJamLembur" placeholder="0" oninput="calculateRealtimeBreakdown()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800">
                             
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-500 mb-1">Maksimal Lembur</label>
+                                <input type="number" step="0.5" min="0" id="inputMaxHarian" placeholder="0" oninput="calculateRealtimeBreakdown()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-bold text-slate-800">
+                            </div>
+
                             <!-- Breakdown Otomatis Info -->
                             <div class="text-xs text-slate-600 space-y-1.5 bg-white p-2.5 rounded-lg border border-slate-200">
                                 <div class="flex justify-between">
@@ -262,7 +275,7 @@
                         <!-- Filter Controls (Periode 21-20) -->
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-3">
                             <label for="filterMonth" class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-                                <i class="fa-solid fa-filter text-brand-600"></i> Filter Periode lembur (21 s.d. 20)
+                                <i class="fa-solid fa-filter text-brand-600"></i> Filter Periode Gaji (21 s.d. 20)
                             </label>
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <input type="month" id="filterMonth" onchange="renderData()" class="w-full sm:flex-1 h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
@@ -284,22 +297,22 @@
                     </div>
 
                     <!-- Table List -->
-                    <div class="overflow-x-auto">
+                    <div>
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-slate-50/80 text-slate-600 uppercase text-[11px] tracking-wider font-semibold border-b border-slate-200">
-                                    <th class="py-3.5 px-4">Hari</th>
-                                    <th class="py-3.5 px-4">Tanggal</th>
-                                    <th class="py-3.5 px-4 text-center">Jam Kerja</th>
-                                    <th class="py-3.5 px-4 text-center">Total Lembur</th>
-                                    <th class="py-3.5 px-4 text-center">Lembur/Hari</th>
-                                    <th class="py-3.5 px-4 text-center">Tabungan (+ / -)</th>
-                                    <th class="py-3.5 px-4 text-center">Total Jam</th>
-                                    <th class="py-3.5 px-4 text-right">Estimasi</th>
-                                    <th class="py-3.5 px-4 text-center no-print">Aksi</th>
+                                <tr class="bg-slate-50/80 text-slate-600 uppercase text-[10px] tracking-tight font-semibold border-b border-slate-200">
+                                    <th class="py-3 px-1.5 sm:px-2.5">Hari</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5">Tanggal</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5 text-center">Jam Kerja</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5 text-center">Total Lembur</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5 text-center">Lembur/Hari</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5 text-center">Tabungan (+ / -)</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5 text-center">Total Jam</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5 text-right">Estimasi</th>
+                                    <th class="py-3 px-1.5 sm:px-2.5 text-center no-print">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody id="lemburTableBody" class="divide-y divide-slate-100 text-sm">
+                            <tbody id="lemburTableBody" class="divide-y divide-slate-100 text-xs">
                                 <!-- Data rows generated via JavaScript -->
                             </tbody>
                         </table>
@@ -661,9 +674,6 @@
             calculateTimeDifference();
         }
 
-        // PERHITUNGAN POTONGAN ISTIRAHAT:
-        // Potongan 0.5 jam per blok: tiap 4 jam (lembur bersih <= 5.5 jam) atau tiap 3.5 jam (lembur bersih > 5.5 jam)
-        // Contoh: 4 jam = 0 potongan, 5 jam = 0.5 potongan (bersih 4.5), 7.5 jam = 0.5 potongan (bersih 7), 8 jam = 1.0 potongan (bersih 7)
         function calculateTimeDifference() {
             const jamMulai = document.getElementById('inputJamMulai').value;
             const jamSelesai = document.getElementById('inputJamSelesai').value;
@@ -687,25 +697,9 @@
             let diffMinutes = endMinutes - startMinutes;
             let rawHours = diffMinutes / 60;
 
-            // Potongan istirahat 0.5 jam per kelipatan blok jam kerja:
-            // - Lembur bersih <= 5.5 jam : setiap 4 jam istirahat 0.5 jam
-            // - Lembur bersih  > 5.5 jam : setiap 3.5 jam istirahat 0.5 jam
-            const hitungIstirahat = (jam, blok) => {
-                if (jam <= blok) return 0;
-                const r = Math.floor((jam - 0.1) / blok) * 0.5;
-                return r === 0 ? 0.5 : r; // Minimal 0.5 jam jika melewati 1 blok
-            };
+            const istirahat = parseFloat(selectIstirahat.value) || 0;
 
-            let autoIstirahat = hitungIstirahat(rawHours, 4);
-            if (rawHours - autoIstirahat > 5.5) {
-                // Siklus 3.5 jam kerja + 0.5 jam istirahat = 4 jam
-                // Contoh: 7.5 jam = 3.5 kerja + 0.5 istirahat + 3.5 kerja (istirahat 0.5, bersih 7)
-                autoIstirahat = Math.floor(rawHours / 4) * 0.5;
-            }
-
-            selectIstirahat.value = autoIstirahat.toString();
-
-            let totalHours = rawHours - autoIstirahat;
+            let totalHours = rawHours - istirahat;
             if (totalHours < 0) totalHours = 0;
 
             document.getElementById('inputJamLembur').value = Math.round(totalHours * 10) / 10;
@@ -720,23 +714,16 @@
 
             const isHoliday = isWeekend(tanggalVal) || isTanggalMerahChecked;
 
-            let lemburHarian = 0;
+            // Maksimal lembur harian diisi manual. Kosong = semua jam masuk lembur harian.
+            const maxRaw = document.getElementById('inputMaxHarian').value;
+            let lemburHarian = jamInput;
             let tabunganMasuk = 0;
 
-            if (isHoliday) {
-                lemburHarian = jamInput;
-                tabunganMasuk = 0;
-            } else {
-                // Aturan batas lembur harian:
-                // - Lembur > 5.5 jam  -> maksimal lembur harian 3.5 jam, sisanya masuk tabungan
-                // - Lembur <= 5.5 jam -> maksimal lembur harian 4 jam, sisanya masuk tabungan
-                const batasHarian = jamInput > 5.5 ? 3.5 : 4;
-                if (jamInput > batasHarian) {
-                    lemburHarian = batasHarian;
-                    tabunganMasuk = Math.round((jamInput - batasHarian) * 10) / 10;
-                } else {
-                    lemburHarian = jamInput;
-                    tabunganMasuk = 0;
+            if (maxRaw !== '') {
+                const maxHarian = Math.max(0, parseFloat(maxRaw) || 0);
+                if (jamInput > maxHarian) {
+                    lemburHarian = maxHarian;
+                    tabunganMasuk = Math.round((jamInput - maxHarian) * 10) / 10;
                 }
             }
 
@@ -801,6 +788,7 @@
             document.getElementById('inputJamSelesai').value = item.jamSelesai || '';
             document.getElementById('inputIstirahat').value = item.istirahat || 0;
             document.getElementById('inputJamLembur').value = item.jamLemburReal;
+            document.getElementById('inputMaxHarian').value = (item.tabunganMasuk > 0) ? item.lemburHarian : '';
             document.getElementById('inputTabunganKeluar').value = item.tabKeluar;
 
             document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> Edit Input Lembur';
@@ -893,7 +881,7 @@
                         : '';
 
                     const timeRangeStr = (item.jamMulai && item.jamSelesai) 
-                        ? `<span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">${item.jamMulai} - ${item.jamSelesai}</span>` 
+                        ? `<span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-mono whitespace-nowrap">${item.jamMulai}-${item.jamSelesai}</span>` 
                         : '<span class="text-slate-300">-</span>';
 
                     const isLibur = isWeekend(item.tanggal) || item.isTanggalMerah;
@@ -902,19 +890,19 @@
                     tr.className = 'hover:bg-slate-50/80 transition text-slate-700';
 
                     tr.innerHTML = `
-                        <td class="py-3.5 px-4 font-semibold whitespace-nowrap ${isLibur ? 'text-red-600' : 'text-slate-700'}">${getNamaHari(item.tanggal)}</td>
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">${formatTanggal(item.tanggal)} ${holidayBadge}</td>
-                        <td class="py-3.5 px-4 text-center whitespace-nowrap">${timeRangeStr}</td>
-                        <td class="py-3.5 px-4 text-center font-medium">${item.jamLemburReal || 0}h</td>
-                        <td class="py-3.5 px-4 text-center font-medium">${item.lemburHarian || 0}h</td>
-                        <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                        <td class="py-3 px-1.5 sm:px-2.5 font-semibold whitespace-nowrap ${isLibur ? 'text-red-600' : 'text-slate-700'}">${getNamaHari(item.tanggal)}</td>
+                        <td class="py-3 px-1.5 sm:px-2.5 font-medium whitespace-nowrap">${formatTanggal(item.tanggal)} ${holidayBadge}</td>
+                        <td class="py-3 px-1.5 sm:px-2.5 text-center whitespace-nowrap">${timeRangeStr}</td>
+                        <td class="py-3 px-1.5 sm:px-2.5 text-center font-medium">${item.jamLemburReal || 0}h</td>
+                        <td class="py-3 px-1.5 sm:px-2.5 text-center font-medium">${item.lemburHarian || 0}h</td>
+                        <td class="py-3 px-1.5 sm:px-2.5 text-center whitespace-nowrap">
                             ${item.tabunganMasuk > 0 ? `<span class="inline-block bg-emerald-100 text-emerald-700 font-semibold px-2 py-0.5 rounded text-xs">+${item.tabunganMasuk}h</span>` : ''}
                             ${item.tabKeluar > 0 ? `<span class="inline-block bg-amber-100 text-amber-700 font-semibold px-2 py-0.5 rounded text-xs">-${item.tabKeluar}h</span>` : ''}
                             ${!item.tabunganMasuk && !item.tabKeluar ? '<span class="text-slate-300">-</span>' : ''}
                         </td>
-                        <td class="py-3.5 px-4 text-center font-bold text-slate-800 bg-slate-50/50">${item.totalDibayar} Jam</td>
-                        <td class="py-3.5 px-4 text-right font-bold text-brand-600">${formatRupiah(upahItem)}</td>
-                        <td class="py-3.5 px-4 text-center no-print whitespace-nowrap">
+                        <td class="py-3 px-1.5 sm:px-2.5 text-center font-bold text-slate-800 bg-slate-50/50">${item.totalDibayar} Jam</td>
+                        <td class="py-3 px-1.5 sm:px-2.5 text-right font-bold text-brand-600">${formatRupiah(upahItem)}</td>
+                        <td class="py-3 px-1.5 sm:px-2.5 text-center no-print whitespace-nowrap">
                             <button onclick="editItem('${item.id}')" title="Edit" class="text-slate-400 hover:text-amber-600 p-1 rounded transition">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
@@ -1151,7 +1139,7 @@
 
                 // --- Kop nota ---
                 ws.mergeCells('A1:F1');
-                Object.assign(ws.getCell('A1'), { value: 'REKAP LEMBUR' });
+                Object.assign(ws.getCell('A1'), { value: 'NOTA REKAP LEMBUR' });
                 ws.getCell('A1').font = { name: FONT, size: 16, bold: true };
                 ws.getCell('A1').alignment = center;
                 ws.getRow(1).height = 28;
@@ -1224,8 +1212,8 @@
             });
 
             const fileName = filterMonth
-                ? `Rekap_Lembur_Periode_${filterMonth}.xlsx`
-                : 'Rekap_Lembur_Semua_Periode.xlsx';
+                ? `Nota_Lembur_Periode_${filterMonth}.xlsx`
+                : 'Nota_Lembur_Semua_Periode.xlsx';
 
             try {
                 const buffer = await wb.xlsx.writeBuffer();
@@ -1238,7 +1226,7 @@
                 link.click();
                 document.body.removeChild(link);
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast('Rekap Excel berhasil dibuat!');
+                showToast('Nota Excel berhasil dibuat!');
             } catch (err) {
                 console.error('Gagal membuat Excel:', err);
                 alert('Gagal membuat file Excel.');
